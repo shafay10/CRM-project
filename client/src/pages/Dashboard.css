@@ -1,0 +1,203 @@
+/* ============================================
+   DASHBOARD & INTERIOR - Premium CRM Aesthetic
+   ============================================ */
+
+:root {
+  --sidebar-bg: #0f172a;
+  --sidebar-hover: #1e293b;
+  --sidebar-active: #3b82f6;
+  --sidebar-text: #94a3b8;
+  --sidebar-text-active: #ffffff;
+  
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.05);
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  
+  --accent-primary: #3b82f6;
+  --accent-secondary: #6366f1;
+  --bg-main: #f8fafc;
+}
+
+.dark {
+  --card-bg: #1e293b;
+  --card-border: rgba(255, 255, 255, 0.05);
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+  --bg-main: #0f172a;
+}
+
+/* ---- Modern Sidebar ---- */
+.sidebar-container {
+  background: var(--sidebar-bg);
+  box-shadow: 10px 0 30px -15px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.nav-link-premium {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  margin: 4px 16px;
+  border-radius: 12px;
+  color: var(--sidebar-text);
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link-premium:hover {
+  background: var(--sidebar-hover);
+  color: #f1f5f9;
+  transform: translateX(4px);
+}
+
+.nav-link-premium.active {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.nav-link-premium.active::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background: white;
+  border-radius: 4px;
+}
+
+/* ---- Glassmorphism Header ---- */
+.navbar-premium {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.dark .navbar-premium {
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ---- Dashboard Cards ---- */
+.stat-card-premium {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 20px;
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card-premium:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--accent-primary);
+  transition: height 0.3s ease;
+}
+
+.stat-card-premium:hover::before {
+  height: 100%;
+}
+
+.icon-box-premium {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* ---- Tables & Data ---- */
+.table-container-premium {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.table-header-premium {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.dark .table-header-premium {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.table-row-premium {
+  transition: all 0.2s ease;
+}
+
+.table-row-premium:hover {
+  background: rgba(59, 130, 246, 0.02);
+}
+
+/* ---- Modern Buttons ---- */
+.btn-primary-premium {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-primary-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ---- Profile Dropdown ---- */
+.profile-dropdown-premium {
+  animation: slideInDown 0.2s ease-out;
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Avatar Pulse ---- */
+.avatar-pulse {
+  position: relative;
+}
+
+.avatar-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.avatar-pulse:hover::after {
+  opacity: 0.3;
+  transform: scale(1.1);
+}
